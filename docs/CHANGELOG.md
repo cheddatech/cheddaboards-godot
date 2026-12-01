@@ -5,6 +5,30 @@ All notable changes to CheddaBoards Godot 4 SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Template — 2026-12-01
+
+- SDK updated to 2.6.0. Full notes in the [SDK changelog](https://github.com/cheddatech/cheddaboards-godot-addon/blob/main/CHANGELOG.md).
+- **Display names are standard.** Every player can set a display name, in
+  any language, in every game. There is nothing to turn on: the
+  "International names" switch is gone from the dashboard.
+  - The name panel (MainMenu v2.1.12) always shows the optional display-name
+    field under the name field.
+  - Leaderboard rows (Leaderboard v2.2.1) show the display name, with the
+    nickname in small text beside it only when the two differ. The server
+    now sends `displayName` on every row, so update Leaderboard.gd together
+    with the SDK or each name is drawn twice.
+  - New players who don't pick a name get a handle like `SwiftOtter42`
+    instead of `Player_1234`, and the name panel suggests names in the same
+    style (the word lists are at `_NAME_ADJECTIVES` / `_NAME_NOUNS` in
+    MainMenu.gd).
+  - Fonts are still yours to supply: Godot's default font has no Japanese,
+    Chinese or Korean glyphs. Add a fallback such as Noto Sans CJK to the
+    project's default theme font if you want those names to render.
+- **Cloud saves (Pro).** SDK 2.6.0 adds `save_cloud` / `load_cloud` for
+  players with a linked account. The template doesn't use them. Cloud saves
+  are a Pro feature for now, switched on per game: request it from your
+  game's card in the developer dashboard.
+
 ## Template — 2026-11-25
 
 - SDK updated to 2.5.0 (via 2.4.0). Full notes in the [SDK changelog](https://github.com/cheddatech/cheddaboards-godot-addon/blob/main/CHANGELOG.md).

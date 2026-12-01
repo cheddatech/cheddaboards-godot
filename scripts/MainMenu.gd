@@ -1,4 +1,12 @@
-# MainMenu.gd v2.1.11
+# MainMenu.gd v2.1.12
+# v2.1.12: The suggested name in the name panel reads like SwiftOtter42
+#          instead of Player_4829, matching the handles the server now
+#          gives players who never pick a name.
+#          Display names are standard (needs SDK >= 2.6.0). The optional
+#          display-name field under the name field is now always shown;
+#          it used to need "International names" turned on in the
+#          dashboard, a switch that no longer exists. No dashboard setup
+#          needed. Still not shown on web builds (browser name prompt).
 # v2.1.11: International display names (needs SDK >= 2.5.0). When the game
 #          has "International names" turned on in the dashboard, the name
 #          panel gets a second, optional field for a display name in any
@@ -286,8 +294,7 @@ var _name_entry_mode: String = "first_play"
 var _awaiting_web_name: bool = false
 
 # v2.1.11: optional display-name field, built at runtime under the nickname
-# field so the scene file is unchanged. Only shown when the game has
-# International names on (CheddaBoards.international_names).
+# field so the scene file is unchanged. Always shown since v2.1.12.
 var _display_name_edit: LineEdit = null
 var _display_name_hint: Label = null
 
@@ -415,7 +422,7 @@ func _ready():
 	# quit() just freezes the canvas in a browser
 	_apply_web_exit_visibility()
 	
-	# Optional display-name field (hidden until International names is on)
+	# Optional display-name field (shown whenever the name panel opens)
 	_build_display_name_field()
 	
 	# Phones: wrap each panel's content in a ScrollContainer
@@ -562,8 +569,7 @@ func _on_sdk_ready():
 	status_label.text = ""
 	_enable_login_buttons(true)
 	
-	# Learn whether International names is on (sets
-	# CheddaBoards.international_names, read when the name panel opens)
+	# Game info (totals etc). Display names no longer depend on it.
 	CheddaBoards.get_game_info()
 	
 	_check_existing_auth()
@@ -952,7 +958,7 @@ func _show_name_entry_panel(mode: String = "first_play"):
 	name_line_edit.placeholder_text = "Enter your name..."
 	name_status_label.text = ""
 	
-	var show_dn := CheddaBoards.international_names and _display_name_edit != null
+	var show_dn := _display_name_edit != null
 	if _display_name_edit:
 		_display_name_edit.visible = show_dn
 		_display_name_edit.text = CheddaBoards.get_display_name() if show_dn else ""
@@ -1551,11 +1557,34 @@ func _on_upgrade_failed(error: String):
 # NAME ENTRY PANEL HANDLERS
 # ============================================================
 
+# Suggested names read like SwiftOtter42, the same style the server uses for
+# players who never pick one. Edit the lists freely: keep words to 6 letters
+# so the result stays inside MAX_NAME_LENGTH.
+const _NAME_ADJECTIVES: Array[String] = [
+	"Swift", "Bold", "Quiet", "Lucky", "Nimble", "Mellow", "Cosmic", "Brave",
+	"Rapid", "Silent", "Golden", "Calm", "Clever", "Bright", "Sunny", "Jolly",
+	"Merry", "Happy", "Witty", "Gentle", "Mighty", "Noble", "Proud", "Daring",
+	"Fierce", "Wild", "Keen", "Kind", "Loyal", "Royal", "Rustic", "Sleek",
+	"Snappy", "Speedy", "Steady", "Sturdy", "Stormy", "Frosty", "Misty", "Breezy",
+	"Cloudy", "Windy", "Snowy", "Starry", "Lunar", "Solar", "Astral", "Atomic",
+]
+const _NAME_NOUNS: Array[String] = [
+	"Otter", "Comet", "Falcon", "Lynx", "Panda", "Heron", "Badger", "Maple",
+	"Raven", "Yak", "Fox", "Wolf", "Koala", "Tiger", "Lion", "Eagle",
+	"Hawk", "Robin", "Finch", "Wren", "Swan", "Crane", "Stork", "Owl",
+	"Puffin", "Osprey", "Condor", "Parrot", "Toucan", "Magpie", "Dove", "Lark",
+	"Egret", "Ibis", "Plover", "Gecko", "Lizard", "Turtle", "Orca", "Shark",
+	"Salmon", "Trout", "Marlin", "Seal", "Ferret", "Stoat", "Marten", "Bison",
+]
+const _NAME_SKIP_NUMBERS: Array[int] = [13, 14, 18, 69, 88]
+
 func _generate_default_name() -> String:
-	"""Generate a unique default name like 'Player_4829'"""
+	"""Suggest a friendly default name like 'SwiftOtter42'"""
 	randomize()
-	var suffix = str(randi() % 10000).pad_zeros(4)
-	return "Player_%s" % suffix
+	var number := 10 + randi() % 90
+	while number in _NAME_SKIP_NUMBERS:
+		number = 10 + randi() % 90
+	return "%s%s%d" % [_NAME_ADJECTIVES.pick_random(), _NAME_NOUNS.pick_random(), number]
 
 func _on_name_text_changed(_new_text: String):
 	"""Handle name text changes"""
@@ -1774,7 +1803,7 @@ func _on_nickname_error(reason: String):
 	CheddaBoards.refresh_profile()
 
 # ============================================================
-# DISPLAY NAMES (v2.1.11, SDK >= 2.5.0)
+# DISPLAY NAMES (v2.1.11, standard since v2.1.12 / SDK 2.6.0)
 # ============================================================
 
 func _build_display_name_field() -> void:

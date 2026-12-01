@@ -1,4 +1,9 @@
-# Leaderboard.gd v2.2.0
+# Leaderboard.gd v2.2.1
+# v2.2.1: Display names are standard (SDK >= 2.6.0). The server now fills
+#         displayName on every entry (the player's display name, or their
+#         nickname when they have none), so the small nickname beside the
+#         name is only drawn when the two differ. Without this every row
+#         showed the same name twice.
 # v2.2.0: International display names (needs SDK >= 2.5.0). A row whose
 #         entry carries a displayName shows it, with the player's nickname
 #         in small dim text beside it, so two players with the same
@@ -784,7 +789,9 @@ func _add_leaderboard_entry(rank: int, entry) -> void:
 	elif typeof(entry) == TYPE_DICTIONARY:
 		nickname = str(entry.get("nickname", entry.get("username", "Unknown")))
 		var dn = entry.get("displayName", null)
-		if dn != null and str(dn) != "":
+		# Same as the nickname = no display name set (the server fills the
+		# field for everyone since display names became standard).
+		if dn != null and str(dn) != "" and str(dn) != nickname:
 			display_name = str(dn)
 		score = entry.get("score", entry.get("highScore", 0))
 		streak = entry.get("streak", entry.get("bestStreak", 0))
