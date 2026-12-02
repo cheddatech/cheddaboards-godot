@@ -7,10 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Template — 2026-12-02
 
-- SDK updated to 2.6.1 (comments and docs only). Cloud saves are on by
-  default for Pro developers' games, with nothing to request, and a board
-  entry carries `displayName` only when the player has set one. No template
-  code changes.
+- SDK updated to 2.6.2 (comments and docs only). Cloud saves are in early
+  access: switched on per developer for now, and planned to open to all
+  games (email info@cheddaboards.com to get them). A board entry carries
+  `displayName` only when the player has set one. No template code changes.
 
 ## Template — 2026-12-01
 
@@ -29,9 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fonts are still yours to supply: Godot's default font has no Japanese,
     Chinese or Korean glyphs. Add a fallback such as Noto Sans CJK to the
     project's default theme font if you want those names to render.
-- **Cloud saves (Pro).** SDK 2.6.0 adds `save_cloud` / `load_cloud` for
-  players with a linked account. The template doesn't use them. Cloud saves
-  come with the Pro tier and are on by default for a Pro developer's games.
+- **Cloud saves (early access).** SDK 2.6.0 adds `save_cloud` / `load_cloud`
+  for players with a linked account. The template doesn't use them.
 
 ## Template — 2026-11-25
 

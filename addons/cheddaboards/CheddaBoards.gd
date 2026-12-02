@@ -1,4 +1,4 @@
-# CheddaBoards.gd v2.6.1
+# CheddaBoards.gd v2.6.2
 # CheddaBoards integration for Godot 4.x
 # https://github.com/cheddatech/CheddaBoards-Godot
 # https://cheddaboards.com
@@ -8,10 +8,15 @@
 # - Social login (Google, Apple, II): Device Code Auth flow
 #   Player authenticates on their phone at cheddaboards.com/link
 # - Score submissions, play sessions, achievements: all via HTTP API
+# v2.6.2 (comments and docs only, no code changes besides the version):
+#   - Cloud saves are in early access, not a paid feature. They are switched
+#     on per developer for now and are planned to open to all games, for
+#     players with a linked account. To get them for your games, email
+#     info@cheddaboards.com. (2.6.1 called them a Pro feature.)
 # v2.6.1 (comments and docs only, no code changes besides the version):
-#   - Cloud saves come with the Pro tier and are on by default for a Pro
-#     developer's games. There is nothing to request or switch on. (2.6.0
-#     said to request them per game.)
+#   - Once a developer has cloud saves, they are on for all of that
+#     developer's games with nothing to switch on per game. (2.6.0 said to
+#     request them per game.)
 #   - A board entry carries "displayName" only when the player has set a
 #     display name. (2.6.0 said every entry carries it.) get_entry_name()
 #     already handles both cases.
@@ -41,9 +46,9 @@
 #     get_cloud_limits().
 #   - logout() forgets which cloud versions this device has seen (the next
 #     sign-in may be a different account). An expired session keeps them.
-#   - Cloud saves come with the Pro tier and are on by default for a Pro
-#     developer's games. For a game on the free tier, list_cloud_saves()
-#     fails with "not enabled".
+#   - Cloud saves are in early access: switched on per developer for now
+#     (email info@cheddaboards.com). For a game without them,
+#     list_cloud_saves() fails with "not enabled".
 #   - Display names are standard. They used to need "International names"
 #     turned on per game in the dashboard; that switch is gone. Every player
 #     can set a display name, in any language, in every game. A board
@@ -407,7 +412,7 @@ var debug_logging: bool = false
 
 ## HTTP API Configuration
 ## SDK version. Keep in sync with the header changelog.
-const VERSION = "2.6.1"
+const VERSION = "2.6.2"
 const API_BASE_URL = "https://api.cheddaboards.com"
 ## Direct canister reads (public board GETs served by the canister itself
 ## over the IC HTTP gateway). Same response shape as the proxy; used for
@@ -2662,10 +2667,12 @@ func _on_achievement_batch_completed(code: int, body: PackedByteArray) -> void:
 # device, so every call here fails fast for guests - check
 # cloud_saves_available() before showing any cloud UI.
 #
-# Cloud saves come with the Pro tier and are on by default for a Pro
-# developer's games: nothing to request or switch on. The Cloud Saves tab in
-# the developer dashboard shows each game's limits. On the free tier every
-# call fails with "not enabled".
+# Early access: cloud saves are switched on per developer for now, and are
+# planned to open to all games. Email info@cheddaboards.com to get them.
+# Once your account has them they are on for all your games with nothing to
+# switch on per game, and a Cloud Saves tab in the developer dashboard shows
+# each game's limits. For a game without them every call fails with
+# "not enabled".
 #
 #   CheddaBoards.save_cloud(0, save_dict, "Day 34 · Level 12")
 #   CheddaBoards.load_cloud(0)          -> cloud_loaded(slot, data, meta)
@@ -2698,7 +2705,7 @@ var _cloud_next_write_ms: int = 0
 var _cloud_timer: Timer = null
 
 ## True when the current player can use cloud saves at all (linked account).
-## Whether this GAME has cloud saves (its developer is on Pro) is only known
+## Whether this GAME has cloud saves (they are in early access) is only known
 ## after a call: list_cloud_saves() fails with "not enabled" if it doesn't.
 func cloud_saves_available() -> bool:
 	return has_account()

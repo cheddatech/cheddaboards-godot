@@ -1,4 +1,4 @@
-# CheddaBoards SDK 2.6.1
+# CheddaBoards SDK 2.6.2
 
 Online leaderboards, achievements, display names, cloud saves and sign-in
 for Godot 4.6+.
@@ -25,12 +25,12 @@ it:
 Japanese, Chinese or Korean glyphs, so add a fallback font (Noto Sans CJK
 works) if you want those names to render.
 
-## Cloud saves (Pro)
+## Cloud saves (early access)
 
 Players with a linked account can keep their save on CheddaBoards and pick
 it up on another device: `save_cloud(slot, data)`, `load_cloud(slot)`,
-`list_cloud_saves()`. Cloud saves come with the Pro tier and are on by
-default for a Pro developer's games, with nothing to switch on. The Cloud
-Saves tab in the developer dashboard shows each game's limits.
+`list_cloud_saves()`. Cloud saves are in early access: they are switched on
+per developer for now and are planned to open to all games. Email
+info@cheddaboards.com to get them for yours.
 
 MIT licensed.
