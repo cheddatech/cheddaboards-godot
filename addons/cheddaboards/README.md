@@ -1,4 +1,4 @@
-# CheddaBoards SDK 2.6.0
+# CheddaBoards SDK 2.6.1
 
 Online leaderboards, achievements, display names, cloud saves and sign-in
 for Godot 4.6+.
@@ -29,7 +29,8 @@ works) if you want those names to render.
 
 Players with a linked account can keep their save on CheddaBoards and pick
 it up on another device: `save_cloud(slot, data)`, `load_cloud(slot)`,
-`list_cloud_saves()`. Cloud saves are a Pro feature for now and are switched
-on per game: request it from your game's card in the developer dashboard.
+`list_cloud_saves()`. Cloud saves come with the Pro tier and are on by
+default for a Pro developer's games, with nothing to switch on. The Cloud
+Saves tab in the developer dashboard shows each game's limits.
 
 MIT licensed.

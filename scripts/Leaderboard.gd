@@ -1,9 +1,7 @@
 # Leaderboard.gd v2.2.1
-# v2.2.1: Display names are standard (SDK >= 2.6.0). The server now fills
-#         displayName on every entry (the player's display name, or their
-#         nickname when they have none), so the small nickname beside the
-#         name is only drawn when the two differ. Without this every row
-#         showed the same name twice.
+# v2.2.1: Display names are standard (SDK >= 2.6.0). The small nickname
+#         beside the name is only drawn when it differs from the display
+#         name, so a row can never show the same name twice.
 # v2.2.0: International display names (needs SDK >= 2.5.0). A row whose
 #         entry carries a displayName shows it, with the player's nickname
 #         in small dim text beside it, so two players with the same

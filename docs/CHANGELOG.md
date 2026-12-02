@@ -5,6 +5,13 @@ All notable changes to CheddaBoards Godot 4 SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Template — 2026-12-02
+
+- SDK updated to 2.6.1 (comments and docs only). Cloud saves are on by
+  default for Pro developers' games, with nothing to request, and a board
+  entry carries `displayName` only when the player has set one. No template
+  code changes.
+
 ## Template — 2026-12-01
 
 - SDK updated to 2.6.0. Full notes in the [SDK changelog](https://github.com/cheddatech/cheddaboards-godot-addon/blob/main/CHANGELOG.md).
@@ -14,9 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The name panel (MainMenu v2.1.12) always shows the optional display-name
     field under the name field.
   - Leaderboard rows (Leaderboard v2.2.1) show the display name, with the
-    nickname in small text beside it only when the two differ. The server
-    now sends `displayName` on every row, so update Leaderboard.gd together
-    with the SDK or each name is drawn twice.
+    nickname in small text beside it only when the two differ.
   - New players who don't pick a name get a handle like `SwiftOtter42`
     instead of `Player_1234`, and the name panel suggests names in the same
     style (the word lists are at `_NAME_ADJECTIVES` / `_NAME_NOUNS` in
@@ -26,8 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     project's default theme font if you want those names to render.
 - **Cloud saves (Pro).** SDK 2.6.0 adds `save_cloud` / `load_cloud` for
   players with a linked account. The template doesn't use them. Cloud saves
-  are a Pro feature for now, switched on per game: request it from your
-  game's card in the developer dashboard.
+  come with the Pro tier and are on by default for a Pro developer's games.
 
 ## Template — 2026-11-25
 

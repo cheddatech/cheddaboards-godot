@@ -1,4 +1,4 @@
-# CheddaBoards.gd v2.6.0
+# CheddaBoards.gd v2.6.1
 # CheddaBoards integration for Godot 4.x
 # https://github.com/cheddatech/CheddaBoards-Godot
 # https://cheddaboards.com
@@ -8,6 +8,13 @@
 # - Social login (Google, Apple, II): Device Code Auth flow
 #   Player authenticates on their phone at cheddaboards.com/link
 # - Score submissions, play sessions, achievements: all via HTTP API
+# v2.6.1 (comments and docs only, no code changes besides the version):
+#   - Cloud saves come with the Pro tier and are on by default for a Pro
+#     developer's games. There is nothing to request or switch on. (2.6.0
+#     said to request them per game.)
+#   - A board entry carries "displayName" only when the player has set a
+#     display name. (2.6.0 said every entry carries it.) get_entry_name()
+#     already handles both cases.
 # v2.6.0 (minor bump: adds public API, no behaviour changes for games that
 # don't use it):
 #   - Cloud saves. A player with a linked account (Google / Apple sign-in)
@@ -34,15 +41,15 @@
 #     get_cloud_limits().
 #   - logout() forgets which cloud versions this device has seen (the next
 #     sign-in may be a different account). An expired session keeps them.
-#   - Cloud saves are a Pro feature for now and are switched on per game by
-#     CheddaBoards (request it from the developer dashboard). Until a game
-#     is switched on, list_cloud_saves() fails with "not enabled".
+#   - Cloud saves come with the Pro tier and are on by default for a Pro
+#     developer's games. For a game on the free tier, list_cloud_saves()
+#     fails with "not enabled".
 #   - Display names are standard. They used to need "International names"
 #     turned on per game in the dashboard; that switch is gone. Every player
-#     can set a display name, in any language, in every game, and every
-#     board entry now carries "displayName" (the display name if the player
-#     has one, otherwise their nickname), so get_entry_name(entry) is the
-#     one call a leaderboard row needs.
+#     can set a display name, in any language, in every game. A board
+#     entry carries "displayName" when the player has set one;
+#     get_entry_name(entry) returns it, or the nickname otherwise, so it is
+#     the one call a leaderboard row needs.
 #   - New get_shown_name(): the signed-in player's display name if they have
 #     one, otherwise their nickname. Use it wherever you show "who am I".
 #   - international_names is kept so existing games compile, but it is now
@@ -400,7 +407,7 @@ var debug_logging: bool = false
 
 ## HTTP API Configuration
 ## SDK version. Keep in sync with the header changelog.
-const VERSION = "2.6.0"
+const VERSION = "2.6.1"
 const API_BASE_URL = "https://api.cheddaboards.com"
 ## Direct canister reads (public board GETs served by the canister itself
 ## over the IC HTTP gateway). Same response shape as the proxy; used for
@@ -1841,8 +1848,7 @@ func get_shown_name() -> String:
 ## The name to show for a board entry (from scoreboard_loaded,
 ## archived_scoreboard_loaded or leaderboard_loaded): the display name when
 ## the entry has one, otherwise the nickname. "" means an unnamed guest.
-## The server now fills "displayName" on every entry, so this is usually
-## just that field; the nickname fallback covers older cached data.
+## An entry only carries "displayName" when the player has set one.
 func get_entry_name(entry: Dictionary) -> String:
 	var dn = entry.get("displayName", null)
 	if dn != null and str(dn) != "":
@@ -2656,8 +2662,10 @@ func _on_achievement_batch_completed(code: int, body: PackedByteArray) -> void:
 # device, so every call here fails fast for guests - check
 # cloud_saves_available() before showing any cloud UI.
 #
-# Cloud saves are a Pro feature for now and are switched on per game by
-# CheddaBoards: request it from your game's card in the developer dashboard.
+# Cloud saves come with the Pro tier and are on by default for a Pro
+# developer's games: nothing to request or switch on. The Cloud Saves tab in
+# the developer dashboard shows each game's limits. On the free tier every
+# call fails with "not enabled".
 #
 #   CheddaBoards.save_cloud(0, save_dict, "Day 34 · Level 12")
 #   CheddaBoards.load_cloud(0)          -> cloud_loaded(slot, data, meta)
@@ -2690,8 +2698,8 @@ var _cloud_next_write_ms: int = 0
 var _cloud_timer: Timer = null
 
 ## True when the current player can use cloud saves at all (linked account).
-## Whether this GAME has cloud saves on is only known after a call:
-## list_cloud_saves() fails with "not enabled" if it doesn't.
+## Whether this GAME has cloud saves (its developer is on Pro) is only known
+## after a call: list_cloud_saves() fails with "not enabled" if it doesn't.
 func cloud_saves_available() -> bool:
 	return has_account()
 
