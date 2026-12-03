@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chvqlsbp0m0km"]
 
-[ext_resource type="Script" uid="uid://bjythe25ich12" path="res://scripts/MainMenu.gd" id="1_script"]
-[ext_resource type="FontFile" uid="uid://2c7ig5uxin2m" path="res://assets/fonts/ZeroCool.ttf" id="3_h7a2f"]
+[ext_resource type="Script" uid="uid://c6wwcftgu44sl" path="res://scripts/MainMenu.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://d0tkpb4dg21ey" path="res://assets/fonts/ZeroCool.ttf" id="3_h7a2f"]
 
 [node name="MainMenu" type="Control" unique_id=2102351680]
 layout_mode = 3
